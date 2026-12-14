@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Trained models and run artifacts
+*.pt
+*.pth
+runs/
+experiment_results.json
+*.log
+streamlit.log
+detection_refs/
+
+# Local datasets and media
+dataset-CSV/
+sample/
+2.Ogr_*/
+
+# AI tooling and local workspace files
+_bmad/
+_bmad-output/
+.agents/
+.opencode/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+*.env

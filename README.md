@@ -18,7 +18,7 @@ This project trains two object detectors on the same dataset, split, and evaluat
 | `docs/images/` | Figures used in this README |
 | `requirements.txt` | Python dependencies |
 
-The trained checkpoints are published on [Hugging Face](https://huggingface.co/etaishi/Wildfire-Detection). Dataset images, sample videos and run logs are not committed to this repository.
+The trained checkpoints are published on [Hugging Face](https://huggingface.co/etaishi/Wildfire-Detection). The full dataset, sample videos and run logs are not committed; only the README figures under `docs/images/` are included.
 
 ## Model checkpoints
 

@@ -18,7 +18,16 @@ This project trains two object detectors on the same dataset, split, and evaluat
 | `docs/images/` | Figures used in this README |
 | `requirements.txt` | Python dependencies |
 
-Trained checkpoints, dataset images, sample videos and run logs are not committed. They are produced locally by the notebooks or placed next to `GUI.py`.
+The trained checkpoints are published on [Hugging Face](https://huggingface.co/etaishi/Wildfire-Detection). Dataset images, sample videos and run logs are not committed to this repository.
+
+## Model checkpoints
+
+| File | Model | Download |
+| --- | --- | --- |
+| `model_baseline.pt` | Faster R-CNN (ResNet-50 FPN) | [Download](https://huggingface.co/etaishi/Wildfire-Detection/resolve/main/model_baseline.pt) |
+| `model_retinanet.pt` | RetinaNet (ResNet-50 FPN) | [Download](https://huggingface.co/etaishi/Wildfire-Detection/resolve/main/model_retinanet.pt) |
+
+Place both files next to `GUI.py`. The Hugging Face repository is at https://huggingface.co/etaishi/Wildfire-Detection.
 
 ## Dataset
 
@@ -55,7 +64,7 @@ RetinaNet is about **4.1 points** lower on mAP@0.50:0.95 (0.5696 → 0.5283), ab
 |:--:|:--:|
 | ![Faster R-CNN mAP and mAR chart](docs/images/metrics-baseline.png) | ![RetinaNet mAP and mAR chart](docs/images/metrics-retinanet.png) |
 
-*Figure 2. Test-set mAP and mAR. The values are taken from the test evaluation in the project presentation.*
+*Figure 2. Test-set mAP and mAR.*
 
 Inference times on the same images show that RetinaNet is consistently faster:
 
@@ -98,12 +107,12 @@ pip install -r requirements.txt
 
 PyTorch builds are platform-specific. If a CUDA build is needed, install `torch` and `torchvision` with the command generated at https://pytorch.org/get-started/locally/ before the other requirements.
 
-The interface needs `model_retinanet.pt` and `model_baseline.pt` next to `GUI.py`. These checkpoints are not stored in git: train them with the notebooks, then copy the resulting `model_<run>.pt` to the expected filename. Section 2.1 of `main.ipynb` does this copy.
+The interface needs `model_retinanet.pt` and `model_baseline.pt` next to `GUI.py`. Download them from [Hugging Face](https://huggingface.co/etaishi/Wildfire-Detection), or train them with the notebooks and copy the resulting `model_<run>.pt` to the expected filename. Section 2.1 of `main.ipynb` does this copy.
 
 Open `main.ipynb` and run the cells in order. The notebook is the entrypoint, not a reimplementation of the interface:
 
 1. It locates the repository and checks the Python environment and dependencies.
-2. It verifies `model_retinanet.pt` and `model_baseline.pt`. If training produced `model_<run>.pt`, section 2.1 copies it to the expected filename.
+2. It verifies `model_retinanet.pt` and `model_baseline.pt`. Download them from Hugging Face or copy a checkpoint produced by training.
 3. It starts `streamlit run GUI.py` in the background, waits for the server, and opens the existing interface in the browser. If port 8501 is busy, the next free port is used.
 4. The stop cell at the end shuts the server down.
 
